@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABIAZAR GROUP | Excellence. Mobility. Trust.</title>
+    
+    <!-- Google Fonts: Montserrat, Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#06070A',
+                            900: '#090A0F',
+                            800: '#11131A',
+                            700: '#181B24',
+                            600: '#232836',
+                        },
+                        gold: {
+                            300: '#F3E5AB',
+                            400: '#E5C76B',
+                            500: '#D4AF37',
+                            600: '#AA8C2C',
+                            700: '#7D651D',
+                        },
+                        titanium: {
+                            300: '#E5E7EB',
+                            400: '#9CA3AF',
+                            500: '#6B7280',
+                        },
+                        royal: {
+                            800: '#002b5c',
+                            900: '#001a38',
+                        }
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #997A1E 100%)',
+                        'silver-gradient': 'linear-gradient(135deg, #F9FAFB 0%, #9CA3AF 50%, #4B5563 100%)',
+                        'obsidian-radial': 'radial-gradient(circle at 50% 0%, #181E2E 0%, #090A0F 70%)',
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 35px -5px rgba(212, 175, 55, 0.25)',
+                        'gold-border': '0 0 0 1px rgba(212, 175, 55, 0.35)',
+                        'executive': '0 20px 50px rgba(0, 0, 0, 0.75)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Luxury Micro-interactions, Grid & Before/After Slider -->
+    <style>
+        body {
+            background-color: #090A0F;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+
+        /* Metallic Gold Text Effect */
+        .text-gold-metallic {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 45%, #B89225 75%, #F3E5AB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 6s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Subtle Architectural Tech Grid */
+        .bg-tech-grid {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism Executive Header & Cards */
+        .glass-panel {
+            background: rgba(17, 19, 26, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.16);
+        }
+
+        .glass-panel-hover {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-panel-hover:hover {
+            border-color: rgba(212, 175, 55, 0.45);
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.8), 0 0 25px -5px rgba(212, 175, 55, 0.18);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090A0F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232836;
+            border-radius: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* Before / After Slider Range Input Reset */
+        .ba-slider-range {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: ew-resize;
+        }
+        .ba-slider-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 40px;
+            height: 100%;
+            background: transparent;
+            cursor: ew-resize;
+        }
+
+        /* Pulse Ring for Active Hubs */
+        @keyframes pulseRing {
+            0% { transform: scale(0.8); opacity: 0.85; }
+            100% { transform: scale(2.4); opacity: 0; }
+        }
+        .hub-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 1.5px solid #D4AF37;
+            animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-obsidian-950">
+
+    <!-- ==================== FIXED GLASSMORPHISM NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-obsidian-900/80 backdrop-blur-xl border-b border-gold-500/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Monogram & Wordmark -->
+                <a href="#overview" class="flex items-center gap-3.5 group focus:outline-none">
+                    <!-- Custom Vector SVG Monogram "AA" matching the video branding -->
+                    <div class="relative w-12 h-12 flex items-center justify-center">
+                        <svg viewBox="0 0 120 100" class="w-full h-full drop-shadow-[0_0_12px_rgba(212,175,55,0.4)] transition-transform duration-500 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="navGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F3E5AB"/>
+                                    <stop offset="50%" stop-color="#D4AF37"/>
+                                    <stop offset="100%" stop-color="#8C6D1F"/>
+                                </linearGradient>
+                                <linearGradient id="navSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFFFFF"/>
+                                    <stop offset="50%" stop-color="#9CA3AF"/>
+                                    <stop offset="100%" stop-color="#374151"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Orbital Arc -->
+                            <path d="M 38 78 A 38 38 0 1 1 94 34" stroke="url(#navGold)" stroke-width="3.5" stroke-linecap="round"/>
+                            <!-- Back Silver "A" -->
+                            <path d="M 52 72 L 73 24 L 94 72 L 85 72 L 73 43 L 61 72 Z" fill="url(#navSilver)"/>
+                            <path d="M 60 58 L 86 58 L 83 64 L 57 64 Z" fill="url(#navSilver)"/>
+                            <!-- Front Gold "A" -->
+                            <path d="M 24 72 L 47 20 L 70 72 L 60 72 L 47 41 L 34 72 Z" fill="url(#navGold)"/>
+                            <path d="M 33 56 L 61 56 L 58 63 L 30 63 Z" fill="url(#navGold)"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-lg sm:text-xl tracking-[0.26em] text-white leading-none">ABIAZAR</span>
+                        <span class="font-display font-medium text-[10px] tracking-[0.45em] text-gold-400 mt-1">GROUP</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-8 text-xs font-display font-semibold tracking-[0.16em] uppercase text-titanium-300">
+                    <a href="#overview" class="hover:text-gold-400 transition-colors" data-i18n="nav_overview">Visão Geral</a>
+                    <a href="#ecosystem" class="hover:text-gold-400 transition-colors" data-i18n="nav_ecosystem">Ecossistema</a>
+                    <a href="#presence" class="hover:text-gold-400 transition-colors" data-i18n="nav_presence">Presença Global</a>
+                    <a href="#architecture" class="hover:text-gold-400 transition-colors" data-i18n="nav_architecture">Arquitetura & Trust</a>
+                </nav>
+
+                <!-- Right Controls: Language Switcher + B2B CTA -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- Bilingual Toggle (PT / EN) -->
+                    <div class="flex items-center bg-obsidian-800/90 border border-gold-500/25 rounded-full p-1 text-xs font-display font-bold">
+                        <button id="btn-lang-pt" onclick="setLanguage('pt')" class="px-2.5 py-1 rounded-full bg-gold-500 text-obsidian-950 transition-all">PT</button>
+                        <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-titanium-400 hover:text-white transition-all">EN</button>
+                    </div>
+
+                    <!-- Direct Header Phone / WhatsApp Link -->
+                    <a href="https://wa.me/244926336363" target="_blank" rel="noopener noreferrer" class="hidden xl:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-obsidian-800/90 border border-gold-500/25 text-xs font-mono text-gold-300 hover:border-gold-400 hover:text-white transition-all" title="WhatsApp / Telefone Corporativo">
+                        <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        <span>+244 926 336 363</span>
+                    </a>
+
+                    <!-- Primary B2B Portal CTA -->
+                    <a href="#b2b-portal" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian-950 font-display font-bold text-xs tracking-[0.14em] uppercase shadow-gold-glow hover:brightness-110 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <span data-i18n="nav_cta">Portal B2B</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Menu" class="lg:hidden p-2.5 rounded-xl bg-obsidian-800 border border-gold-500/20 text-gold-400 hover:bg-obsidian-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-obsidian-900/95 backdrop-blur-2xl border-b border-gold-500/20 px-4 pt-3 pb-6 space-y-3">
+            <a href="#overview" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg text-sm font-display font-semibold tracking-widest uppercase text-titanium-300 hover:bg-obsidian-800 hover:text-gold-400" data-i18n="nav_overview">Visão Geral</a>
+            <a href="#ecosystem" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg text-sm font-display font-semibold tracking-widest uppercase text-titanium-300 hover:bg-obsidian-800 hover:text-gold-400" data-i18n="nav_ecosystem">Ecossistema (3 Empresas)</a>
+            <a href="#presence" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg text-sm font-display font-semibold tracking-widest uppercase text-titanium-300 hover:bg-obsidian-800 hover:text-gold-400" data-i18n="nav_presence">Presença Global</a>
+            <a href="#architecture" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg text-sm font-display font-semibold tracking-widest uppercase text-titanium-300 hover:bg-obsidian-800 hover:text-gold-400" data-i18n="nav_architecture">Arquitetura & Trust</a>
+            <a href="tel:+244926336363" class="block py-2.5 px-3 rounded-lg text-sm font-mono font-semibold tracking-wider text-gold-300 hover:bg-obsidian-800">Tel / WhatsApp: +244 926 336 363</a>
+            <a href="#b2b-portal" onclick="closeMobileMenu()" class="block text-center py-3 rounded-xl bg-gold-gradient text-obsidian-950 font-display font-bold text-xs tracking-[0.18em] uppercase mt-2" data-i18n="nav_cta_mobile">Solicitar Cotação / Portal B2B</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION (CINEMATOGRAPHIC EXECUTIVE) ==================== -->
+    <section id="overview" class="relative min-h-screen flex items-center justify-center pt-28 pb-20 bg-obsidian-radial bg-tech-grid overflow-hidden">
+        <!-- Ambient Radial Light Accents -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] bg-gold-500/10 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[420px] h-[420px] bg-royal-800/25 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <!-- Security & Governance Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-obsidian-800/80 border border-gold-500/30 mb-8 shadow-gold-glow">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-display text-[11px] font-semibold tracking-[0.22em] uppercase text-gold-300" data-i18n="hero_badge">HOLDING MULTINACIONAL • GOVERNANÇA & ALTA PERFORMANCE</span>
+            </div>
+
+            <!-- Hero Central Monogram Emblem ("AA") -->
+            <div class="mx-auto w-36 h-32 sm:w-44 sm:h-36 mb-6 relative flex items-center justify-center">
+                <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-[0_12px_30px_rgba(212,175,55,0.35)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="heroGold" x1="15%" y1="10%" x2="85%" y2="90%">
+                            <stop offset="0%" stop-color="#F7EBC3"/>
+                            <stop offset="45%" stop-color="#D4AF37"/>
+                            <stop offset="80%" stop-color="#8F6E19"/>
+                            <stop offset="100%" stop-color="#E5C76B"/>
+                        </linearGradient>
+                        <linearGradient id="heroSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#E5E7EB"/>
+                            <stop offset="45%" stop-color="#7B818F"/>
+                            <stop offset="100%" stop-color="#1F2430"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Orbital Golden Ring -->
+                    <path d="M 68 144 A 68 68 0 1 1 172 62" stroke="url(#heroGold)" stroke-width="5.5" stroke-linecap="round"/>
+                    <!-- Secondary Silver "A" -->
+                    <path d="M 96 135 L 135 42 L 174 135 L 157 135 L 135 78 L 113 135 Z" fill="url(#heroSilver)"/>
+                    <path d="M 111 108 L 159 108 L 153 119 L 105 119 Z" fill="url(#heroSilver)"/>
+                    <!-- Primary Gold "A" -->
+                    <path d="M 44 135 L 87 35 L 130 135 L 111 135 L 87 74 L 63 135 Z" fill="url(#heroGold)"/>
+                    <path d="M 61 104 L 113 104 L 107 116 L 55 116 Z" fill="url(#heroGold)"/>
+                </svg>
+            </div>
+
+            <!-- Main Holding Title -->
+            <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-[0.28em] text-white uppercase mb-3 pl-[0.28em]">
+                ABIAZAR
+            </h1>
+            <p class="font-display font-medium text-lg sm:text-2xl tracking-[0.55em] text-titanium-300 uppercase mb-8 pl-[0.55em]">
+                GROUP
+            </p>
+
+            <!-- Official Holding Slogan -->
+            <div class="inline-block border-y border-gold-500/35 py-3 px-6 sm:px-10 mb-10 bg-obsidian-900/50 backdrop-blur-sm">
+                <p class="font-display font-bold text-sm sm:text-lg tracking-[0.32em] text-gold-metallic uppercase">
+                    EXCELLENCE. MOBILITY. TRUST.
+                </p>
+            </div>
+
+            <!-- Executive Description -->
+            <p class="max-w-3xl mx-auto text-base sm:text-lg text-titanium-400 leading-relaxed mb-12 font-light" data-i18n="hero_desc">
+                Arquitetura corporativa integrada que conecta engenharia automóvel de precisão, restauração estética avançada e comércio internacional de asfalto e energia entre o Médio Oriente e África.
+            </p>
+
+            <!-- Three Jurisdictions Strip (Exact Video Flags & Labels) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto mb-14">
+                <!-- DUBAI UAE -->
+                <a href="#presence" onclick="selectHub('dubai')" class="glass-panel glass-panel-hover rounded-2xl p-4 flex items-center justify-center gap-4 group">
+                    <!-- UAE Flag SVG -->
+                    <svg class="w-10 h-7 rounded shadow-md shrink-0" viewBox="0 0 640 480">
+                        <path fill="#00732f" d="M0 0h640v160H0z"/>
+                        <path fill="#fff" d="M0 160h640v160H0z"/>
+                        <path fill="#000" d="M0 320h640v160H0z"/>
+                        <path fill="red" d="M0 0h220v480H0z"/>
+                    </svg>
+                    <div class="text-left">
+                        <div class="font-display font-bold text-sm tracking-[0.18em] text-white group-hover:text-gold-400 transition-colors">DUBAI</div>
+                        <div class="font-display text-xs tracking-[0.22em] text-titanium-400">UAE</div>
+                    </div>
+                </a>
+
+                <!-- ANGOLA -->
+                <a href="#presence" onclick="selectHub('angola')" class="glass-panel glass-panel-hover rounded-2xl p-4 flex items-center justify-center gap-4 group border-gold-500/40">
+                    <!-- Angola Flag SVG -->
+                    <svg class="w-10 h-7 rounded shadow-md shrink-0" viewBox="0 0 640 480">
+                        <path fill="#cc092f" d="M0 0h640v240H0z"/>
+                        <path fill="#000" d="M0 240h640v240H0z"/>
+                        <path fill="#ffcb00" d="M312 145a95 95 0 1 1-68 162l22-22a64 64 0 1 0 46-109v-31zm-18 65l92 75-15 18-92-75 15-18zm22-35l12 24 26 4-19 18 5 26-24-12-23 12 4-26-19-18 26-4 12-24z"/>
+                    </svg>
+                    <div class="text-left">
+                        <div class="font-display font-bold text-sm tracking-[0.18em] text-white group-hover:text-gold-400 transition-colors">ANGOLA</div>
+                        <div class="font-display text-xs tracking-[0.22em] text-titanium-400">ANGOLA</div>
+                    </div>
+                </a>
+
+                <!-- RDC / DR CONGO -->
+                <a href="#presence" onclick="selectHub('rdc')" class="glass-panel glass-panel-hover rounded-2xl p-4 flex items-center justify-center gap-4 group">
+                    <!-- DR Congo Flag SVG -->
+                    <svg class="w-10 h-7 rounded shadow-md shrink-0" viewBox="0 0 640 480">
+                        <path fill="#007fff" d="M0 0h640v480H0z"/>
+                        <path fill="#f7d618" d="M0 360L500 0h140v120L140 480H0z"/>
+                        <path fill="#ce1021" d="M0 390L540 0h100v90L100 480H0z"/>
+                        <path fill="#f7d618" d="M115 65l18 55h58l-47 34 18 55-47-34-47 34 18-55-47-34h58z"/>
+                    </svg>
+                    <div class="text-left">
+                        <div class="font-display font-bold text-sm tracking-[0.18em] text-white group-hover:text-gold-400 transition-colors">RDC</div>
+                        <div class="font-display text-xs tracking-[0.22em] text-titanium-400">DR CONGO</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#ecosystem" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gold-gradient text-obsidian-950 font-display font-bold text-xs tracking-[0.2em] uppercase shadow-gold-glow hover:brightness-110 transition-all" data-i18n="hero_btn_explore">
+                    Explorar Empresas do Grupo
+                </a>
+                <a href="#b2b-portal" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-panel border-gold-500/40 text-white font-display font-semibold text-xs tracking-[0.2em] uppercase hover:bg-gold-500/10 transition-all" data-i18n="hero_btn_b2b">
+                    Iniciar Requisição Corporativa
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ECOSYSTEM SECTION: "THREE COMPANIES. ONE VISION." ==================== -->
+    <section id="ecosystem" class="py-24 bg-obsidian-950 relative border-t border-gold-500/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="font-display text-xs font-bold tracking-[0.28em] text-gold-400 uppercase block mb-3" data-i18n="eco_kicker">ECOSSISTEMA INTEGRADO</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-[0.14em] text-white uppercase mb-4">
+                    THREE COMPANIES. <span class="text-gold-metallic">ONE VISION.</span>
+                </h2>
+                <p class="text-titanium-400 text-sm sm:text-base leading-relaxed" data-i18n="eco_subtitle">
+                    Três verticais operacionais autónomas e sinergéticas, desenhadas sob rigorosos padrões internacionais de engenharia, acabamento técnico e logística energética.
+                </p>
+            </div>
+
+            <!-- Interactive Subsidiary Selector Cards (Overview Grid) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-14">
+                
+                <!-- Card 1: AZER CAR -->
+                <button onclick="switchCompany('azercar')" id="tab-card-azercar" class="company-tab-card text-left glass-panel rounded-2xl p-7 transition-all duration-300 border-gold-500 shadow-gold-glow bg-obsidian-800/90 relative overflow-hidden group">
+                    <div class="flex items-center justify-between mb-6">
+                        <!-- Custom Vector Emblem: Precision Chronometer / Engine Gear -->
+                        <div class="w-16 h-16 rounded-2xl bg-obsidian-950 border border-gold-500/40 flex items-center justify-center p-2.5 shadow-inner">
+                            <svg viewBox="0 0 100 100" class="w-full h-full" fill="none">
+                                <circle cx="50" cy="52" r="36" stroke="#D4AF37" stroke-width="3.5"/>
+                                <circle cx="50" cy="52" r="29" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3 3"/>
+                                <rect x="44" y="8" width="12" height="7" rx="2" fill="#D4AF37"/>
+                                <path d="M50 52 L50 30 M50 52 L66 58" stroke="#F3E5AB" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="50" cy="52" r="4" fill="#D4AF37"/>
+                            </svg>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-[10px] font-display font-bold tracking-[0.2em] uppercase bg-gold-500/15 text-gold-300 border border-gold-500/30">01 • ENGENHARIA</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl tracking-[0.16em] text-white uppercase mb-1">AZER CAR</h3>
+                    <p class="font-display text-xs tracking-[0.22em] text-gold-400 uppercase mb-4">DE ENGENHARIA</p>
+                    <p class="text-xs font-display tracking-[0.18em] text-titanium-300 uppercase border-t border-white/10 pt-4">
+                        "PRECISION IN EVERY DETAIL"
+                    </p>
+                </button>
+
+                <!-- Card 2: TOP GEAR -->
+                <button onclick="switchCompany('topgear')" id="tab-card-topgear" class="company-tab-card text-left glass-panel rounded-2xl p-7 transition-all duration-300 opacity-80 hover:opacity-100 relative overflow-hidden group">
+                    <div class="flex items-center justify-between mb-6">
+                        <!-- Custom Vector Emblem: Aerodynamic Car Silhouette & Spray Gun -->
+                        <div class="w-16 h-16 rounded-2xl bg-obsidian-950 border border-gold-500/30 flex items-center justify-center p-2.5">
+                            <svg viewBox="0 0 100 100" class="w-full h-full" fill="none">
+                                <path d="M12 62 C26 42, 54 38, 86 56" stroke="#D4AF37" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M22 65 L78 65" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M68 25 L82 32 L76 42 L64 35 Z" fill="#D4AF37"/>
+                                <path d="M63 36 L48 48" stroke="#F3E5AB" stroke-width="2" stroke-dasharray="2 3"/>
+                            </svg>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-[10px] font-display font-bold tracking-[0.2em] uppercase bg-obsidian-800 text-titanium-300 border border-white/10">02 • ESTÉTICA & ESTRUTURA</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl tracking-[0.16em] text-white uppercase mb-1">TOP GEAR</h3>
+                    <p class="font-display text-xs tracking-[0.22em] text-gold-400 uppercase mb-4">CHAPARIA & PINTURA</p>
+                    <p class="text-xs font-display tracking-[0.18em] text-titanium-300 uppercase border-t border-white/10 pt-4">
+                        "BODY & PAINT EXCELLENCE"
+                    </p>
+                </button>
+
+                <!-- Card 3: ANGO WORLD TAR -->
+                <button onclick="switchCompany('angoworldtar')" id="tab-card-angoworldtar" class="company-tab-card text-left glass-panel rounded-2xl p-7 transition-all duration-300 opacity-80 hover:opacity-100 relative overflow-hidden group">
+                    <div class="flex items-center justify-between mb-6">
+                        <!-- Custom Vector Emblem: Oil Derrick & Global Infrastructure Sphere -->
+                        <div class="w-16 h-16 rounded-2xl bg-obsidian-950 border border-gold-500/30 flex items-center justify-center p-2.5">
+                            <svg viewBox="0 0 100 100" class="w-full h-full" fill="none">
+                                <circle cx="58" cy="54" r="26" stroke="#9CA3AF" stroke-width="2"/>
+                                <ellipse cx="58" cy="54" rx="12" ry="26" stroke="#9CA3AF" stroke-width="1.5"/>
+                                <line x1="32" y1="54" x2="84" y2="54" stroke="#9CA3AF" stroke-width="1.5"/>
+                                <path d="M22 80 L32 30 L42 80 M25 62 L39 62 M28 46 L36 46" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M18 32 L46 24" stroke="#F3E5AB" stroke-width="3.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-[10px] font-display font-bold tracking-[0.2em] uppercase bg-obsidian-800 text-titanium-300 border border-white/10">03 • ENERGIA & ASFALTO</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl tracking-[0.16em] text-white uppercase mb-1">ANGO WORLD TAR</h3>
+                    <p class="font-display text-xs tracking-[0.22em] text-gold-400 uppercase mb-4">& ASPHALT TRADING, LLC</p>
+                    <p class="text-xs font-display tracking-[0.18em] text-titanium-300 uppercase border-t border-white/10 pt-4">
+                        "ENERGY. INFRASTRUCTURE. GROWTH."
+                    </p>
+                </button>
+            </div>
+
+            <!-- ==================== DETAILED DYNAMIC SUBSIDIARY SHOWCASE ==================== -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 border-gold-500/30 shadow-executive">
+                
+                <!-- PANEL 1: AZER CAR DE ENGENHARIA -->
+                <div id="panel-azercar" class="company-detail-panel grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-300 font-display text-xs font-bold tracking-[0.2em] uppercase">
+                            AZER CAR DE ENGENHARIA
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-4xl tracking-[0.1em] text-white uppercase leading-tight">
+                            PRECISION IN EVERY DETAIL. <br>
+                            <span class="text-gold-metallic">PERFORMANCE RESTORED.</span>
+                        </h3>
+                        <p class="text-titanium-300 text-sm sm:text-base leading-relaxed" data-i18n="azer_desc">
+                            Centro de engenharia automóvel de alta complexidade dedicado à manutenção preventiva, diagnóstico eletrónico avançado e reconstrução mecânica de frotas corporativas e veículos executivos SUV/4x4 de luxo.
+                        </p>
+
+                        <!-- Exact 5 Services from Video -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                            <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-obsidian-900/90 border border-gold-500/20">
+                                <div class="w-9 h-9 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="font-display font-bold text-xs tracking-[0.14em] text-white uppercase">DIAGNOSTICS</div>
+                                    <div class="text-[11px] text-titanium-400" data-i18n="srv_diag">Telemetria & Diagnóstico Computorizado</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-obsidian-900/90 border border-gold-500/20">
+                                <div class="w-9 h-9 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="font-display font-bold text-xs tracking-[0.14em] text-white uppercase">ENGINE REPAIR</div>
+                                    <div class="text-[11px] text-titanium-400" data-i18n="srv_eng">Engenharia & Reparação de Motores</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-obsidian-900/90 border border-gold-500/20">
+                                <div class="w-9 h-9 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+                                </div>
+                                <div>
+                                    <div class="font-display font-bold text-xs tracking-[0.14em] text-white uppercase">SUSPENSION</div>
+                                    <div class="text-[11px] text-titanium-400" data-i18n="srv_sus">Sistemas Hidráulicos & Suspensão</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-obsidian-900/90 border border-gold-500/20">
+                                <div class="w-9 h-9 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+                                </div>
+                                <div>
+                                    <div class="font-display font-bold text-xs tracking-[0.14em] text-white uppercase">BRAKES</div>
+                                    <div class="text-[11px] text-titanium-400" data-i18n="srv_brk">Travagem de Alta Segurança ABS/EBD</div>
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-2 flex items-center gap-3.5 p-3.5 rounded-xl bg-obsidian-900/90 border border-gold-500/20">
+                                <div class="w-9 h-9 rounded-lg bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="font-display font-bold text-xs tracking-[0.14em] text-white uppercase">MAINTENANCE</div>
+                                    <div class="text-[11px] text-titanium-400" data-i18n="srv_mnt">Planos de Manutenção Preventiva para Frotas Corporativas</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <button onclick="prefillB2B('Azer Car de Engenharia')" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gold-gradient text-obsidian-950 font-display font-bold text-xs tracking-[0.18em] uppercase hover:brightness-110 transition-all">
+                                <span data-i18n="azer_cta">Agendar Diagnóstico / Frota</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Telemetry Visual Dashboard Card -->
+                    <div class="lg:col-span-6">
+                        <div class="rounded-2xl bg-obsidian-900 border border-gold-500/25 p-6 sm:p-8 relative overflow-hidden">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                                <div>
+                                    <span class="text-[10px] font-display tracking-[0.22em] text-gold-400 uppercase block">AZER CAR TELEMETRY SUITE</span>
+                                    <span class="font-display font-bold text-sm text-white">V8 / TWIN-TURBO DIAGNOSTIC PROTOCOL</span>
+                                </div>
+                                <span class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-xs">OPTIMAL • 99.8%</span>
+                            </div>
+
+                            <!-- Technical SVG Blueprint Schematic -->
+                            <div class="my-4 p-4 rounded-xl bg-obsidian-950/90 border border-white/5">
+                                <svg viewBox="0 0 420 170" class="w-full h-auto" fill="none">
+                                    <!-- Grid Lines -->
+                                    <line x1="0" y1="85" x2="420" y2="85" stroke="#1F2937" stroke-dasharray="4 4"/>
+                                    <line x1="210" y1="0" x2="210" y2="170" stroke="#1F2937" stroke-dasharray="4 4"/>
+                                    <!-- Chassis & Drivetrain Vector -->
+                                    <rect x="75" y="45" width="270" height="80" rx="18" stroke="#D4AF37" stroke-width="2"/>
+                                    <line x1="115" y1="30" x2="115" y2="140" stroke="#9CA3AF" stroke-width="3"/>
+                                    <line x1="305" y1="30" x2="305" y2="140" stroke="#9CA3AF" stroke-width="3"/>
+                                    <line x1="115" y1="85" x2="305" y2="85" stroke="#D4AF37" stroke-width="4"/>
+                                    <!-- Wheels -->
+                                    <rect x="98" y="18" width="34" height="14" rx="4" fill="#1F2937" stroke="#D4AF37" stroke-width="1.5"/>
+                                    <rect x="98" y="138" width="34" height="14" rx="4" fill="#1F2937" stroke="#D4AF37" stroke-width="1.5"/>
+                                    <rect x="288" y="18" width="34" height="14" rx="4" fill="#1F2937" stroke="#D4AF37" stroke-width="1.5"/>
+                                    <rect x="288" y="138" width="34" height="14" rx="4" fill="#1F2937" stroke="#D4AF37" stroke-width="1.5"/>
+                                    <!-- Engine Core -->
+                                    <rect x="95" y="65" width="48" height="40" rx="6" fill="#D4AF37" fill-opacity="0.2" stroke="#F3E5AB" stroke-width="2"/>
+                                    <circle cx="119" cy="85" r="9" fill="#D4AF37"/>
+                                    <text x="155" y="72" fill="#F3E5AB" font-family="Montserrat" font-size="9" font-weight="bold" letter-spacing="1.5">ECU CALIBRATION: OK</text>
+                                    <text x="155" y="105" fill="#9CA3AF" font-family="Montserrat" font-size="8" letter-spacing="1">TORQUE &amp; SUSPENSION BALANCED</text>
+                                </svg>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-3 text-center pt-2">
+                                <div class="p-3 rounded-xl bg-obsidian-950 border border-white/5">
+                                    <div class="font-display font-bold text-lg text-gold-400">100%</div>
+                                    <div class="text-[10px] font-display tracking-wider text-titanium-400 uppercase">OEM Specs</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-obsidian-950 border border-white/5">
+                                    <div class="font-display font-bold text-lg text-white">24/7</div>
+                                    <div class="text-[10px] font-display tracking-wider text-titanium-400 uppercase">Fleet Support</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-obsidian-950 border border-white/5">
+                                    <div class="font-display font-bold text-lg text-emerald-400">ISO</div>
+                                    <div class="text-[10px] font-display tracking-wider text-titanium-400 uppercase">Precision Lab</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 2: TOP GEAR CHAPARIA & PINTURA (WITH INTERACTIVE BEFORE / AFTER SLIDER) -->
+                <div id="panel-topgear" class="company-detail-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-300 font-display text-xs font-bold tracking-[0.2em] uppercase">
+                            TOP GEAR • CHAPARIA & PINTURA
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-4xl tracking-[0.1em] text-white uppercase leading-tight">
+                            FROM DAMAGE... <br>
+                            <span class="text-gold-metallic">BODY & PAINT EXCELLENCE.</span>
+                        </h3>
+                        <p class="text-titanium-300 text-sm sm:text-base leading-relaxed" data-i18n="tg_desc">
+                            Unidade especializada em recuperação estrutural de colisões, alinhamento a laser de carroçaria e pintura automotiva em cabine pressurizada de alta pureza com verniz cerâmico de acabamento espelhado.
+                        </p>
+
+                        <!-- 4 Exact Stages from Video -->
+                        <div class="space-y-3 pt-1">
+                            <div class="flex items-center justify-between p-3.5 rounded-xl bg-obsidian-900/90 border border-gold-500/20">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-gold-500/20 text-gold-400 font-display font-bold text-xs flex items-center justify-center">01</span>
+                                    <span class="font-display font-bold text-xs tracking-[0.16em] text-white uppercase">FROM DAMAGE...</span>
+                                </div>
+                                <span class="text-xs text-titanium-400" data-i18n="tg_s1">Peritagem & Desmontagem Técnica</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3.5 rounded-xl bg-obsidian-900/90 border border-gold-500/20">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-gold-500/20 text-gold-400 font-display font-bold text-xs flex items-center justify-center">02</span>
+                                    <span class="font-display font-bold text-xs tracking-[0.16em] text-white uppercase">EXPERT BODY WORK</span>
+                                </div>
+                                <span class="text-xs text-titanium-400" data-i18n="tg_s2">Desempeno Estrutural & Soldadura de Precisão</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3.5 rounded-xl bg-obsidian-900/90 border border-gold-500/20">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-gold-500/20 text-gold-400 font-display font-bold text-xs flex items-center justify-center">03</span>
+                                    <span class="font-display font-bold text-xs tracking-[0.16em] text-white uppercase">PREPARED TO PERFECTION</span>
+                                </div>
+                                <span class="text-xs text-titanium-400" data-i18n="tg_s3">Nivelamento & Lixagem Micro-Fina</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3.5 rounded-xl bg-obsidian-900/90 border border-gold-500/20">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-gold-500/20 text-gold-400 font-display font-bold text-xs flex items-center justify-center">04</span>
+                                    <span class="font-display font-bold text-xs tracking-[0.16em] text-white uppercase">PREMIUM PAINT FINISH</span>
+                                </div>
+                                <span class="text-xs text-titanium-400" data-i18n="tg_s4">Pintura em Estufa & Polimento Espelhado</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <button onclick="prefillB2B('Top Gear Chaparia & Pintura')" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gold-gradient text-obsidian-950 font-display font-bold text-xs tracking-[0.18em] uppercase hover:brightness-110 transition-all">
+                                <span data-i18n="tg_cta">Solicitar Orçamento Chaparia & Pintura</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive BEFORE / AFTER Comparison Widget -->
+                    <div class="lg:col-span-6">
+                        <div class="rounded-2xl bg-obsidian-900 border border-gold-500/30 p-5 sm:p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-display font-bold text-xs tracking-[0.2em] text-gold-400 uppercase">INTERACTIVE RESTORATION PREVIEW</span>
+                                <span class="text-[11px] text-titanium-400" data-i18n="ba_hint">Arraste o seletor ↔</span>
+                            </div>
+
+                            <!-- Comparison Viewport -->
+                            <div id="ba-container" class="relative w-full h-72 sm:h-80 rounded-xl overflow-hidden select-none border border-white/10 bg-obsidian-950">
+                                
+                                <!-- AFTER LAYER (Full Width Underneath: Showroom Pristine Executive Sedan) -->
+                                <div class="absolute inset-0 bg-gradient-to-br from-obsidian-900 via-obsidian-800 to-black flex flex-col items-center justify-center p-6">
+                                    <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-md bg-gold-500 text-obsidian-950 font-display font-extrabold text-[10px] tracking-[0.2em] uppercase shadow-lg">AFTER • RESTORED</span>
+                                    <!-- Pristine Luxury Sedan Vector Illustration -->
+                                    <svg viewBox="0 0 400 180" class="w-full max-w-sm h-auto drop-shadow-[0_10px_25px_rgba(212,175,55,0.3)]" fill="none">
+                                        <defs>
+                                            <linearGradient id="carBodyShine" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#374151"/>
+                                                <stop offset="45%" stop-color="#111827"/>
+                                                <stop offset="75%" stop-color="#D4AF37" stop-opacity="0.45"/>
+                                                <stop offset="100%" stop-color="#090A0F"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <!-- Studio Floor Reflection -->
+                                        <ellipse cx="200" cy="148" rx="165" ry="10" fill="#D4AF37" fill-opacity="0.18"/>
+                                        <!-- Sleek Sedan Silhouette -->
+                                        <path d="M42 115 C45 96, 68 88, 108 82 L152 54 C180 46, 240 46, 275 56 L325 82 C355 86, 370 96, 372 116 L365 128 L46 128 Z" fill="url(#carBodyShine)" stroke="#D4AF37" stroke-width="2.2"/>
+                                        <!-- Windows -->
+                                        <path d="M122 80 L156 58 C184 52, 232 52, 265 60 L302 80 Z" fill="#090A0F" stroke="#F3E5AB" stroke-width="1.2"/>
+                                        <!-- LED Headlight & Taillight -->
+                                        <path d="M342 94 L366 96 L362 103 L340 100 Z" fill="#F3E5AB"/>
+                                        <path d="M46 94 L66 92 L66 99 L46 101 Z" fill="#EF4444"/>
+                                        <!-- Luxury Alloy Wheels -->
+                                        <circle cx="105" cy="126" r="22" fill="#090A0F" stroke="#D4AF37" stroke-width="3"/>
+                                        <circle cx="105" cy="126" r="10" stroke="#F3E5AB" stroke-width="1.5"/>
+                                        <circle cx="305" cy="126" r="22" fill="#090A0F" stroke="#D4AF37" stroke-width="3"/>
+                                        <circle cx="305" cy="126" r="10" stroke="#F3E5AB" stroke-width="1.5"/>
+                                    </svg>
+                                    <div class="mt-2 font-display font-bold text-xs tracking-[0.25em] text-gold-300 uppercase">PREMIUM PAINT FINISH • 100% FACTORY ALIGNMENT</div>
+                                </div>
+
+                                <!-- BEFORE LAYER (Clipped Dynamically on Left: Collision Damaged Vehicle) -->
+                                <div id="ba-before-layer" class="absolute inset-0 bg-gradient-to-br from-zinc-900 via-neutral-900 to-black flex flex-col items-center justify-center p-6" style="clip-path: inset(0 50% 0 0);">
+                                    <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-red-600/90 text-white font-display font-extrabold text-[10px] tracking-[0.2em] uppercase shadow-lg">BEFORE • DAMAGE</span>
+                                    <!-- Damaged Bodywork Vector Illustration -->
+                                    <svg viewBox="0 0 400 180" class="w-full max-w-sm h-auto opacity-85" fill="none">
+                                        <ellipse cx="200" cy="148" rx="165" ry="10" fill="#000000" fill-opacity="0.6"/>
+                                        <!-- Crumpled Front End & Scratches -->
+                                        <path d="M42 115 C45 96, 68 88, 108 82 L152 54 C180 46, 240 46, 275 56 L325 82 L342 92 L354 84 L366 104 L352 114 L362 128 L46 128 Z" fill="#27272A" stroke="#71717A" stroke-width="2" stroke-dasharray="6 3"/>
+                                        <!-- Cracked Windshield & Impact Lines -->
+                                        <path d="M122 80 L156 58 C184 52, 232 52, 265 60 L302 80 Z" fill="#18181B" stroke="#52525B" stroke-width="1.2"/>
+                                        <path d="M315 85 L345 108 M332 82 L318 112 M270 95 L298 102 M275 106 L295 98" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+                                        <!-- Wheels -->
+                                        <circle cx="105" cy="126" r="22" fill="#090A0F" stroke="#52525B" stroke-width="3"/>
+                                        <ellipse cx="305" cy="128" rx="19" ry="22" fill="#090A0F" stroke="#EF4444" stroke-width="2.5"/>
+                                    </svg>
+                                    <div class="mt-2 font-display font-bold text-xs tracking-[0.25em] text-red-400 uppercase">STRUCTURAL COLLISION & SURFACE IMPACT</div>
+                                </div>
+
+                                <!-- Vertical Divider Bar & Handle -->
+                                <div id="ba-divider" class="absolute top-0 bottom-0 w-0.5 bg-gold-400 shadow-[0_0_15px_#D4AF37] pointer-events-none" style="left: 50%;">
+                                    <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-obsidian-950 border-2 border-gold-400 text-gold-400 flex items-center justify-center shadow-gold-glow">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3m8-6l4 3-4 3"/></svg>
+                                    </div>
+                                </div>
+
+                                <!-- Invisible Accessible Range Controller -->
+                                <input type="range" min="5" max="95" value="50" aria-label="Comparar Antes e Depois" oninput="updateBeforeAfter(this.value)" class="ba-slider-range absolute inset-0 w-full h-full z-20 m-0 opacity-0">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 3: ANGO WORLD TAR & ASPHALT TRADING, LLC -->
+                <div id="panel-angoworldtar" class="company-detail-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-300 font-display text-xs font-bold tracking-[0.2em] uppercase">
+                            ANGO WORLD TAR & ASPHALT TRADING, LLC
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-4xl tracking-[0.1em] text-white uppercase leading-tight">
+                            ENERGY. INFRASTRUCTURE. GROWTH. <br>
+                            <span class="text-gold-metallic">SUPPLYING AFRICA.</span>
+                        </h3>
+                        <p class="text-titanium-300 text-sm sm:text-base leading-relaxed" data-i18n="awt_desc">
+                            Braço estratégico de comércio internacional e fornecimento em larga escala de asfalto, betume modificado e derivados energéticos, conectando a mesa de trading no Dubai (UAE) aos grandes corredores rodoviários de Angola, RDC e África Austral.
+                        </p>
+
+                        <!-- Core Pillars from Video -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                            <div class="p-4 rounded-xl bg-obsidian-900/90 border border-gold-500/20">
+                                <div class="font-display font-bold text-xs tracking-[0.16em] text-gold-400 uppercase mb-1.5">ASPHALT SOLUTIONS FOR THE FUTURE</div>
+                                <p class="text-xs text-titanium-400 leading-relaxed" data-i18n="awt_p1">Fornecimento contínuo de betume 60/70, 80/100 e emulsões asfálticas de alta durabilidade para estradas e aeroportos.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-obsidian-900/90 border border-gold-500/20">
+                                <div class="font-display font-bold text-xs tracking-[0.16em] text-gold-400 uppercase mb-1.5">SUPPLYING AFRICA</div>
+                                <p class="text-xs text-titanium-400 leading-relaxed" data-i18n="awt_p2">Logística marítima e terrestre integrada (Bitumen Tankers & ISO Tanks) do Dubai para portos de Luanda, Lobito e Matadi.</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <button onclick="prefillB2B('Ango World Tar & Asphalt Trading, LLC')" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gold-gradient text-obsidian-950 font-display font-bold text-xs tracking-[0.18em] uppercase hover:brightness-110 transition-all">
+                                <span data-i18n="awt_cta">Solicitar Cotação de Asfalto / Betume</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Supply Chain & Refinery Visual Card -->
+                    <div class="lg:col-span-6">
+                        <div class="rounded-2xl bg-obsidian-900 border border-gold-500/25 p-6 sm:p-8">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                                <div>
+                                    <span class="text-[10px] font-display tracking-[0.22em] text-gold-400 uppercase block">GLOBAL BITUMEN & ENERGY CORRIDOR</span>
+                                    <span class="font-display font-bold text-sm text-white">DUBAI (UAE) ➔ ANGOLA ➔ RDC</span>
+                                </div>
+                                <span class="px-2.5 py-1 rounded bg-gold-500/15 border border-gold-500/30 text-gold-300 font-mono text-xs">BULK & DRUMS</span>
+                            </div>
+
+                            <!-- Industrial Refinery & Highway Vector Schematic -->
+                            <div class="my-4 p-5 rounded-xl bg-obsidian-950 border border-white/5">
+                                <svg viewBox="0 0 420 175" class="w-full h-auto" fill="none">
+                                    <!-- Refinery Storage Tanks -->
+                                    <rect x="28" y="65" width="76" height="65" rx="6" fill="#181B24" stroke="#D4AF37" stroke-width="2"/>
+                                    <path d="M28 75 Q66 55 104 75" stroke="#F3E5AB" stroke-width="2"/>
+                                    <text x="40" y="102" fill="#D4AF37" font-family="Montserrat" font-size="8" font-weight="bold">BITUMEN</text>
+                                    <text x="44" y="114" fill="#9CA3AF" font-family="Montserrat" font-size="7">60/70 GRADE</text>
+
+                                    <!-- Distillation Towers -->
+                                    <rect x="122" y="32" width="22" height="98" rx="3" fill="#11131A" stroke="#9CA3AF" stroke-width="1.5"/>
+                                    <rect x="154" y="48" width="18" height="82" rx="3" fill="#11131A" stroke="#D4AF37" stroke-width="1.5"/>
+                                    <line x1="104" y1="95" x2="172" y2="95" stroke="#D4AF37" stroke-width="2"/>
+
+                                    <!-- Highway Infrastructure Perspective -->
+                                    <path d="M210 130 L275 55 L315 55 L385 130 Z" fill="#181B24" stroke="#D4AF37" stroke-width="2"/>
+                                    <line x1="295" y1="62" x2="295" y2="125" stroke="#F3E5AB" stroke-width="2" stroke-dasharray="8 6"/>
+                                    <text x="236" y="148" fill="#F3E5AB" font-family="Montserrat" font-size="9" font-weight="bold" letter-spacing="1.5">AFRICAN INFRASTRUCTURE</text>
+                                </svg>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-3 text-center pt-2">
+                                <div class="p-3 rounded-xl bg-obsidian-950 border border-white/5">
+                                    <div class="font-display font-bold text-sm sm:text-base text-gold-400">ASTM / EN</div>
+                                    <div class="text-[10px] font-display tracking-wider text-titanium-400 uppercase">Certified Grade</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-obsidian-950 border border-white/5">
+                                    <div class="font-display font-bold text-sm sm:text-base text-white">FOB / CIF</div>
+                                    <div class="text-[10px] font-display tracking-wider text-titanium-400 uppercase">Global Trade</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-obsidian-950 border border-white/5">
+                                    <div class="font-display font-bold text-sm sm:text-base text-emerald-400">3 HUBS</div>
+                                    <div class="text-[10px] font-display tracking-wider text-titanium-400 uppercase">Direct Supply</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GLOBAL PRESENCE & OPERATIONAL HUBS ==================== -->
+    <section id="presence" class="py-24 bg-obsidian-900 relative border-t border-gold-500/15 bg-tech-grid">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div>
+                    <span class="font-display text-xs font-bold tracking-[0.28em] text-gold-400 uppercase block mb-3" data-i18n="hub_kicker">EXPANSÃO & CONECTIVIDADE</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-[0.14em] text-white uppercase">
+                        GLOBAL <span class="text-gold-metallic">OPERATIONAL HUBS</span>
+                    </h2>
+                </div>
+                <p class="max-w-md text-sm text-titanium-400" data-i18n="hub_desc">
+                    Presença estratégica nos principais eixos financeiros e industriais do Médio Oriente e África Central/Austral.
+                </p>
+            </div>
+
+            <!-- Interactive Hub Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- HUB 1: DUBAI, UAE -->
+                <div id="hub-card-dubai" onclick="selectHub('dubai')" class="hub-card cursor-pointer glass-panel glass-panel-hover rounded-2xl p-7 border-gold-500/25 relative">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3.5">
+                            <svg class="w-11 h-8 rounded shadow" viewBox="0 0 640 480">
+                                <path fill="#00732f" d="M0 0h640v160H0z"/><path fill="#fff" d="M0 160h640v160H0z"/><path fill="#000" d="M0 320h640v160H0z"/><path fill="red" d="M0 0h220v480H0z"/>
+                            </svg>
+                            <div>
+                                <h3 class="font-display font-bold text-lg tracking-[0.16em] text-white">DUBAI</h3>
+                                <span class="font-display text-xs tracking-[0.22em] text-gold-400">UAE • MIDDLE EAST</span>
+                            </div>
+                        </div>
+                        <span class="relative flex h-3 w-3 hub-pulse">
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-gold-400"></span>
+                        </span>
+                    </div>
+                    <h4 class="font-display font-semibold text-xs tracking-[0.15em] text-white uppercase mb-2" data-i18n="hub_dubai_role">Trading Internacional & Governança</h4>
+                    <p class="text-xs text-titanium-400 leading-relaxed mb-5" data-i18n="hub_dubai_text">
+                        Sede estratégica de comércio internacional da Ango World Tar & Asphalt Trading, LLC, estruturação financeira, procurement global e parcerias institucionais.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+                        <span class="px-2.5 py-1 rounded bg-obsidian-950 text-[10px] font-display tracking-wider text-gold-300">ASPHALT TRADING</span>
+                        <span class="px-2.5 py-1 rounded bg-obsidian-950 text-[10px] font-display tracking-wider text-titanium-300">HOLDING HQ</span>
+                    </div>
+                </div>
+
+                <!-- HUB 2: ANGOLA -->
+                <div id="hub-card-angola" onclick="selectHub('angola')" class="hub-card cursor-pointer glass-panel glass-panel-hover rounded-2xl p-7 border-gold-500 shadow-gold-glow relative">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3.5">
+                            <svg class="w-11 h-8 rounded shadow" viewBox="0 0 640 480">
+                                <path fill="#cc092f" d="M0 0h640v240H0z"/><path fill="#000" d="M0 240h640v240H0z"/><path fill="#ffcb00" d="M312 145a95 95 0 1 1-68 162l22-22a64 64 0 1 0 46-109v-31zm-18 65l92 75-15 18-92-75 15-18zm22-35l12 24 26 4-19 18 5 26-24-12-23 12 4-26-19-18 26-4 12-24z"/>
+                            </svg>
+                            <div>
+                                <h3 class="font-display font-bold text-lg tracking-[0.16em] text-white">ANGOLA</h3>
+                                <span class="font-display text-xs tracking-[0.22em] text-gold-400">SOUTHERN AFRICA</span>
+                            </div>
+                        </div>
+                        <span class="relative flex h-3 w-3 hub-pulse">
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-400"></span>
+                        </span>
+                    </div>
+                    <h4 class="font-display font-semibold text-xs tracking-[0.15em] text-white uppercase mb-2" data-i18n="hub_angola_role">Hub Operacional & Engenharia</h4>
+                    <p class="text-xs text-titanium-400 leading-relaxed mb-5" data-i18n="hub_angola_text">
+                        Centro nevrálgico de operações da Azer Car de Engenharia, Top Gear Chaparia & Pintura e distribuição nacional de asfalto para projetos de infraestrutura rodoviária.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+                        <span class="px-2.5 py-1 rounded bg-obsidian-950 text-[10px] font-display tracking-wider text-gold-300">AZER CAR</span>
+                        <span class="px-2.5 py-1 rounded bg-obsidian-950 text-[10px] font-display tracking-wider text-gold-300">TOP GEAR</span>
+                        <span class="px-2.5 py-1 rounded bg-obsidian-950 text-[10px] font-display tracking-wider text-titanium-300">INFRASTRUCTURE</span>
+                    </div>
+                </div>
+
+                <!-- HUB 3: RDC (DR CONGO) -->
+                <div id="hub-card-rdc" onclick="selectHub('rdc')" class="hub-card cursor-pointer glass-panel glass-panel-hover rounded-2xl p-7 border-gold-500/25 relative">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3.5">
+                            <svg class="w-11 h-8 rounded shadow" viewBox="0 0 640 480">
+                                <path fill="#007fff" d="M0 0h640v480H0z"/><path fill="#f7d618" d="M0 360L500 0h140v120L140 480H0z"/><path fill="#ce1021" d="M0 390L540 0h100v90L100 480H0z"/><path fill="#f7d618" d="M115 65l18 55h58l-47 34 18 55-47-34-47 34 18-55-47-34h58z"/>
+                            </svg>
+                            <div>
+                                <h3 class="font-display font-bold text-lg tracking-[0.16em] text-white">RDC</h3>
+                                <span class="font-display text-xs tracking-[0.22em] text-gold-400">DR CONGO • CENTRAL AFRICA</span>
+                            </div>
+                        </div>
+                        <span class="relative flex h-3 w-3 hub-pulse">
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-gold-400"></span>
+                        </span>
+                    </div>
+                    <h4 class="font-display font-semibold text-xs tracking-[0.15em] text-white uppercase mb-2" data-i18n="hub_rdc_role">Expansão Regional & Suprimento</h4>
+                    <p class="text-xs text-titanium-400 leading-relaxed mb-5" data-i18n="hub_rdc_text">
+                        Operações dedicadas ao fornecimento de soluções asfálticas, energia e suporte técnico especializado para corredores logísticos e mineradores na República Democrática do Congo.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+                        <span class="px-2.5 py-1 rounded bg-obsidian-950 text-[10px] font-display tracking-wider text-gold-300">SUPPLYING AFRICA</span>
+                        <span class="px-2.5 py-1 rounded bg-obsidian-950 text-[10px] font-display tracking-wider text-titanium-300">ENERGY & ROADS</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LEADERSHIP, RESILIENCE & DIGITAL ARCHITECTURE ==================== -->
+    <section id="architecture" class="py-24 bg-obsidian-950 border-t border-gold-500/15 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Executive Philosophy & Tribute ("Building Trust Across Industries") -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="font-display text-xs font-bold tracking-[0.28em] text-gold-400 uppercase block" data-i18n="lead_kicker">VISÃO EXECUTIVA & RESILIÊNCIA</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-[0.12em] text-white uppercase leading-tight">
+                        BUILDING TRUST <br>
+                        <span class="text-gold-metallic">ACROSS INDUSTRIES.</span>
+                    </h2>
+                    <blockquote class="border-l-2 border-gold-500 pl-5 py-1 italic text-titanium-300 text-sm sm:text-base leading-relaxed" data-i18n="lead_quote">
+                        "Cada desafio superado fortaleceu os alicerces da nossa organização. Hoje, o ABIAZAR GROUP transforma experiência, resiliência e rigor técnico em valor contínuo para os nossos parceiros, clientes e comunidades em África e no Médio Oriente."
+                    </blockquote>
+                    <div class="flex items-center gap-4 pt-2">
+                        <div class="w-12 h-12 rounded-full bg-gold-gradient p-0.5">
+                            <div class="w-full h-full rounded-full bg-obsidian-950 flex items-center justify-center font-display font-bold text-gold-400 text-sm">AA</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-sm tracking-[0.15em] text-white uppercase">EXECUTIVE BOARD • ABIAZAR GROUP</div>
+                            <div class="text-xs text-gold-400 font-display tracking-widest uppercase">Thank You — Leadership & Governance</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: High-Security Digital Ecosystem & Compliance Pillars -->
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="glass-panel rounded-2xl p-6 border-royal-800/60 bg-gradient-to-b from-royal-900/30 to-obsidian-900">
+                        <div class="w-10 h-10 rounded-xl bg-royal-800/50 border border-gold-500/30 text-gold-400 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xs tracking-[0.16em] text-white uppercase mb-2" data-i18n="arch_1_t">Governança & Compliance</h3>
+                        <p class="text-xs text-titanium-400 leading-relaxed" data-i18n="arch_1_d">Protocolos rigorosos de auditoria internacional, rastreabilidade de contratos de commodities e conformidade regulatória multi-jurisdicional.</p>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 border-royal-800/60 bg-gradient-to-b from-royal-900/30 to-obsidian-900">
+                        <div class="w-10 h-10 rounded-xl bg-royal-800/50 border border-gold-500/30 text-gold-400 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xs tracking-[0.16em] text-white uppercase mb-2" data-i18n="arch_2_t">Alta Disponibilidade Operacional</h3>
+                        <p class="text-xs text-titanium-400 leading-relaxed" data-i18n="arch_2_d">Infraestrutura logística resiliente garantindo continuidade no abastecimento de asfalto e SLA prioritário na gestão de frotas.</p>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 border-royal-800/60 bg-gradient-to-b from-royal-900/30 to-obsidian-900">
+                        <div class="w-10 h-10 rounded-xl bg-royal-800/50 border border-gold-500/30 text-gold-400 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xs tracking-[0.16em] text-white uppercase mb-2" data-i18n="arch_3_t">Zero-Trust B2B Gateway</h3>
+                        <p class="text-xs text-titanium-400 leading-relaxed" data-i18n="arch_3_d">Canal direto e criptografado de requisições comerciais sem exposição de dados sensíveis a intermediários não autorizados.</p>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 border-royal-800/60 bg-gradient-to-b from-royal-900/30 to-obsidian-900">
+                        <div class="w-10 h-10 rounded-xl bg-royal-800/50 border border-gold-500/30 text-gold-400 flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xs tracking-[0.16em] text-white uppercase mb-2" data-i18n="arch_4_t">Sinergia Transcontinental</h3>
+                        <p class="text-xs text-titanium-400 leading-relaxed" data-i18n="arch_4_d">Integração fluida entre o centro financeiro do Dubai e os polos industriais de Luanda e Kinshasa/Lubumbashi.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE B2B & FLEET QUOTATION MODULE ==================== -->
+    <section id="b2b-portal" class="py-24 bg-obsidian-900 border-t border-gold-500/20 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-12">
+                <span class="font-display text-xs font-bold tracking-[0.28em] text-gold-400 uppercase block mb-3" data-i18n="b2b_kicker">DESK EXECUTIVO & OPERACIONAL</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-[0.14em] text-white uppercase mb-3" data-i18n="b2b_title">
+                    PORTAL B2B & <span class="text-gold-metallic">REQUISIÇÃO DIRETA</span>
+                </h2>
+                <p class="text-sm text-titanium-400 max-w-2xl mx-auto" data-i18n="b2b_sub">
+                    Configure a sua solicitação técnica ou comercial. O sistema gera automaticamente um protocolo executivo pronto para despacho imediato via Canal Corporativo WhatsApp ou E-mail.
+                </p>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 border-gold-500/35 shadow-executive">
+                <form id="b2b-form" onsubmit="handleB2BSubmit(event)" class="space-y-6">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Step 1: Subsidiary Selection -->
+                        <div>
+                            <label class="block font-display font-bold text-[11px] tracking-[0.18em] text-gold-300 uppercase mb-2" data-i18n="form_company">1. Empresa do Grupo</label>
+                            <select id="b2b-company" onchange="updateServiceOptions()" class="w-full rounded-xl bg-obsidian-950 border border-gold-500/30 text-white text-sm px-4 py-3.5 focus:outline-none focus:border-gold-400">
+                                <option value="Azer Car de Engenharia">AZER CAR (Engenharia)</option>
+                                <option value="Top Gear Chaparia & Pintura">TOP GEAR (Chaparia & Pintura)</option>
+                                <option value="Ango World Tar & Asphalt Trading, LLC">ANGO WORLD TAR (Asfalto & Energia)</option>
+                            </select>
+                        </div>
+
+                        <!-- Step 2: Regional Hub -->
+                        <div>
+                            <label class="block font-display font-bold text-[11px] tracking-[0.18em] text-gold-300 uppercase mb-2" data-i18n="form_hub">2. Jurisdição / Hub</label>
+                            <select id="b2b-hub" onchange="generatePreviewSummary()" class="w-full rounded-xl bg-obsidian-950 border border-gold-500/30 text-white text-sm px-4 py-3.5 focus:outline-none focus:border-gold-400">
+                                <option value="Angola">🇦🇴 Angola</option>
+                                <option value="Dubai (UAE)">🇦🇪 Dubai (UAE)</option>
+                                <option value="RDC (DR Congo)">🇨🇩 RDC (DR Congo)</option>
+                            </select>
+                        </div>
+
+                        <!-- Step 3: Dynamic Service Scope -->
+                        <div>
+                            <label class="block font-display font-bold text-[11px] tracking-[0.18em] text-gold-300 uppercase mb-2" data-i18n="form_service">3. Escopo / Serviço</label>
+                            <select id="b2b-service" onchange="generatePreviewSummary()" class="w-full rounded-xl bg-obsidian-950 border border-gold-500/30 text-white text-sm px-4 py-3.5 focus:outline-none focus:border-gold-400">
+                                <!-- Populated dynamically via JS -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block font-display font-bold text-[11px] tracking-[0.18em] text-titanium-300 uppercase mb-2" data-i18n="form_name">Nome / Entidade Corporativa *</label>
+                            <input type="text" id="b2b-name" required oninput="generatePreviewSummary()" placeholder="Ex: Eng. Carlos Mendes / Construtora Atlântico" class="w-full rounded-xl bg-obsidian-950 border border-white/15 text-white text-sm px-4 py-3.5 focus:outline-none focus:border-gold-400">
+                        </div>
+                        <div>
+                            <label class="block font-display font-bold text-[11px] tracking-[0.18em] text-titanium-300 uppercase mb-2" data-i18n="form_contact">Telefone / E-mail Corporativo *</label>
+                            <input type="text" id="b2b-contact" required oninput="generatePreviewSummary()" placeholder="Ex: +244 923 000 000 / direcao@empresa.com" class="w-full rounded-xl bg-obsidian-950 border border-white/15 text-white text-sm px-4 py-3.5 focus:outline-none focus:border-gold-400">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-display font-bold text-[11px] tracking-[0.18em] text-titanium-300 uppercase mb-2" data-i18n="form_notes">Especificações Técnicas (Viatura, Frota ou Volume em Toneladas)</label>
+                        <textarea id="b2b-notes" rows="2" oninput="generatePreviewSummary()" placeholder="Ex: Manutenção preventiva de frota de 12 viaturas SUV ou fornecimento CIF de 500 toneladas de Betume 60/70..." class="w-full rounded-xl bg-obsidian-950 border border-white/15 text-white text-sm px-4 py-3 focus:outline-none focus:border-gold-400"></textarea>
+                    </div>
+
+                    <!-- Live Structured Protocol Preview Box -->
+                    <div class="rounded-2xl bg-obsidian-950 border border-gold-500/25 p-4 sm:p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-display font-bold text-[10px] tracking-[0.22em] text-gold-400 uppercase">PROTOCOLO EXECUTIVO GERADO (LIVE PREVIEW)</span>
+                            <button type="button" onclick="copyProtocol()" class="text-[11px] font-display font-semibold text-titanium-300 hover:text-gold-400 flex items-center gap-1.5 transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                <span data-i18n="btn_copy">Copiar Resumo</span>
+                            </button>
+                        </div>
+                        <pre id="protocol-preview" class="font-mono text-xs text-titanium-300 whitespace-pre-wrap leading-relaxed"></pre>
+                    </div>
+
+                    <!-- Direct Dispatch Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <button type="submit" class="flex-1 py-4 px-6 rounded-xl bg-gold-gradient text-obsidian-950 font-display font-bold text-xs tracking-[0.18em] uppercase shadow-gold-glow hover:brightness-110 transition-all flex items-center justify-center gap-2.5">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            <span data-i18n="btn_whatsapp">Enviar via WhatsApp Corporativo</span>
+                        </button>
+
+                        <button type="button" onclick="sendViaEmail()" class="py-4 px-6 rounded-xl bg-obsidian-950 border border-gold-500/40 text-white font-display font-bold text-xs tracking-[0.18em] uppercase hover:bg-gold-500/10 transition-all flex items-center justify-center gap-2.5">
+                            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            <span data-i18n="btn_email">Despachar por E-mail</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== EXECUTIVE FOOTER ==================== -->
+    <footer class="bg-obsidian-950 border-t border-gold-500/20 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Col 1: Holding Identity -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-gold-gradient flex items-center justify-center font-display font-extrabold text-obsidian-950 text-sm">AA</div>
+                        <div>
+                            <div class="font-display font-bold text-base tracking-[0.24em] text-white">ABIAZAR</div>
+                            <div class="font-display text-[9px] tracking-[0.42em] text-gold-400">GROUP</div>
+                        </div>
+                    </div>
+                    <p class="font-display text-xs tracking-[0.2em] text-gold-300 uppercase">EXCELLENCE. MOBILITY. TRUST.</p>
+                    <p class="text-xs text-titanium-400 leading-relaxed">
+                        Building Trust Across Industries. Holding multinacional com atuação integrada em Engenharia Automóvel, Estética Estrutural e Trading de Asfalto & Energia.
+                    </p>
+                </div>
+
+                <!-- Col 2: Subsidiárias -->
+                <div>
+                    <h4 class="font-display font-bold text-xs tracking-[0.2em] text-white uppercase mb-4" data-i18n="foot_subs">Empresas do Grupo</h4>
+                    <ul class="space-y-2.5 text-xs text-titanium-400">
+                        <li><a href="#ecosystem" onclick="switchCompany('azercar')" class="hover:text-gold-400 transition-colors">Azer Car de Engenharia</a></li>
+                        <li><a href="#ecosystem" onclick="switchCompany('topgear')" class="hover:text-gold-400 transition-colors">Top Gear Chaparia & Pintura</a></li>
+                        <li><a href="#ecosystem" onclick="switchCompany('angoworldtar')" class="hover:text-gold-400 transition-colors">Ango World Tar & Asphalt Trading, LLC</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Jurisdições -->
+                <div>
+                    <h4 class="font-display font-bold text-xs tracking-[0.2em] text-white uppercase mb-4" data-i18n="foot_hubs">Jurisdições Ativas</h4>
+                    <ul class="space-y-2.5 text-xs text-titanium-400">
+                        <li class="flex items-center gap-2"><span class="text-gold-400">▪</span> Dubai, United Arab Emirates (UAE)</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-400">▪</span> Luanda, República de Angola</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-400">▪</span> Kinshasa / Lubumbashi, RDC (DR Congo)</li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Corporate Contact & Security -->
+                <div>
+                    <h4 class="font-display font-bold text-xs tracking-[0.2em] text-white uppercase mb-4" data-i18n="foot_contact">Canal Institucional</h4>
+                    <ul class="space-y-2.5 text-xs text-titanium-400">
+                        <li>Tel / WhatsApp Desk: <a href="https://wa.me/244926336363" target="_blank" rel="noopener noreferrer" class="text-white font-mono hover:text-gold-400 transition-colors">+244 926 336 363</a></li>
+                        <li>Chamada Direta: <a href="tel:+244926336363" class="text-gold-300 font-mono hover:text-white transition-colors">926 336 363</a></li>
+                        <li>E-mail: <a href="mailto:corporate@abiazargroup.com" class="text-white hover:text-gold-400 transition-colors">corporate@abiazargroup.com</a></li>
+                        <li class="pt-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[10px] font-display tracking-wider uppercase">
+                                ● TLS 1.3 SECURE PORTAL
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-titanium-500">
+                <p>© <span id="current-year"></span> ABIAZAR GROUP. All Rights Reserved. Three Companies. One Vision.</p>
+                <p class="font-display tracking-[0.18em] uppercase text-[10px] text-gold-500/80">DUBAI • ANGOLA • RDC</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Executive WhatsApp Quick-Action Button -->
+    <a href="https://wa.me/244926336363" target="_blank" rel="noopener noreferrer" aria-label="Contactar ABIAZAR GROUP via WhatsApp +244 926 336 363" class="fixed bottom-6 left-6 z-40 group flex items-center gap-3 px-4 py-3 rounded-full bg-obsidian-900/95 border border-gold-500/45 shadow-gold-glow hover:border-gold-400 transition-all duration-300">
+        <span class="relative flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-400 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        </span>
+        <div class="hidden sm:flex flex-col pr-1">
+            <span class="font-display font-bold text-[10px] tracking-[0.18em] text-gold-400 uppercase leading-none">EXECUTIVE DESK</span>
+            <span class="font-mono text-xs text-white mt-1">+244 926 336 363</span>
+        </div>
+    </a>
+
+    <!-- Custom Non-Blocking Toast Notification (Replaces alert()) -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-panel border-gold-500/50 rounded-2xl px-5 py-3.5 shadow-gold-glow flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>
+            <span id="toast-message" class="text-xs font-display font-semibold tracking-wider text-white"></span>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE PORTAL LOGIC (PURE JAVASCRIPT) ==================== -->
+    <script>
+        // Set dynamic current year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Controls
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Custom Toast Notification System
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            const toastText = document.getElementById('toast-message');
+            toastText.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3400);
+        }
+
+        // Subsidiary Tab Switcher
+        function switchCompany(companyKey) {
+            // Update Tab Cards visual active state
+            document.querySelectorAll('.company-tab-card').forEach(card => {
+                card.classList.remove('border-gold-500', 'shadow-gold-glow', 'bg-obsidian-800/90');
+                card.classList.add('opacity-80');
+            });
+            const activeCard = document.getElementById(`tab-card-${companyKey}`);
+            if (activeCard) {
+                activeCard.classList.add('border-gold-500', 'shadow-gold-glow', 'bg-obsidian-800/90');
+                activeCard.classList.remove('opacity-80');
+            }
+
+            // Switch Detail Panels
+            document.querySelectorAll('.company-detail-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            const activePanel = document.getElementById(`panel-${companyKey}`);
+            if (activePanel) {
+                activePanel.classList.remove('hidden');
+            }
+        }
+
+        // Interactive Before / After Slider for Top Gear
+        function updateBeforeAfter(val) {
+            const beforeLayer = document.getElementById('ba-before-layer');
+            const divider = document.getElementById('ba-divider');
+            const rightClip = 100 - val;
+            beforeLayer.style.clipPath = `inset(0 ${rightClip}% 0 0)`;
+            divider.style.left = `${val}%`;
+        }
+
+        // Regional Hub Selection Highlight
+        function selectHub(hubKey) {
+            document.querySelectorAll('.hub-card').forEach(card => {
+                card.classList.remove('border-gold-500', 'shadow-gold-glow');
+                card.classList.add('border-gold-500/25');
+            });
+            const target = document.getElementById(`hub-card-${hubKey}`);
+            if (target) {
+                target.classList.remove('border-gold-500/25');
+                target.classList.add('border-gold-500', 'shadow-gold-glow');
+            }
+
+            // Also sync B2B Hub select
+            const hubMap = {
+                'dubai': 'Dubai (UAE)',
+                'angola': 'Angola',
+                'rdc': 'RDC (DR Congo)'
+            };
+            const hubSelect = document.getElementById('b2b-hub');
+            if (hubSelect && hubMap[hubKey]) {
+                hubSelect.value = hubMap[hubKey];
+                generatePreviewSummary();
+            }
+        }
+
+        // Dynamic Service Options per Subsidiary in B2B Module
+        const serviceCatalog = {
+            'Azer Car de Engenharia': [
+                'Diagnostics (Diagnóstico Computorizado)',
+                'Engine Repair (Reparação de Motores)',
+                'Suspension (Suspensão)',
+                'Brakes (Travões)',
+                'Maintenance (Contrato de Manutenção de Frota)'
+            ],
+            'Top Gear Chaparia & Pintura': [
+                'Expert Body Work (Desempeno Estrutural)',
+                'Prepared to Perfection (Preparação de Superfície)',
+                'Premium Paint Finish (Pintura Geral em Estufa)',
+                'Body & Paint Excellence (Restauração Completa)'
+            ],
+            'Ango World Tar & Asphalt Trading, LLC': [
+                'Bitumen 60/70 & 80/100 (Fornecimento Bulk / Tambor)',
+                'Asphalt Solutions for Infrastructure (Obras Rodoviárias)',
+                'Energy & Petroleum Derivatives Trading (FOB / CIF)'
+            ]
+        };
+
+        function updateServiceOptions() {
+            const company = document.getElementById('b2b-company').value;
+            const serviceSelect = document.getElementById('b2b-service');
+            const options = serviceCatalog[company] || [];
+            serviceSelect.innerHTML = options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+            generatePreviewSummary();
+        }
+
+        function prefillB2B(companyName) {
+            const companySelect = document.getElementById('b2b-company');
+            companySelect.value = companyName;
+            updateServiceOptions();
+            document.getElementById('b2b-portal').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Canal B2B configurado para: ${companyName}`);
+        }
+
+        // Generate Live Executive Protocol Summary
+        function generatePreviewSummary() {
+            const company = document.getElementById('b2b-company').value;
+            const hub = document.getElementById('b2b-hub').value;
+            const service = document.getElementById('b2b-service').value;
+            const name = document.getElementById('b2b-name').value.trim() || '[Não especificado]';
+            const contact = document.getElementById('b2b-contact').value.trim() || '[Não especificado]';
+            const notes = document.getElementById('b2b-notes').value.trim() || 'Solicitação padrão via Portal Corporativo.';
+            const refCode = 'ABZ-' + Math.floor(100000 + Math.random() * 900000);
+
+            const summary = 
+`========================================
+ABIAZAR GROUP — REQUISIÇÃO CORPORATIVA
+========================================
+• Protocolo: ${refCode}
+• Subsidiária: ${company}
+• Jurisdição / Hub: ${hub}
+• Escopo Técnico: ${service}
+• Solicitante: ${name}
+• Contacto: ${contact}
+• Detalhes: ${notes}
+========================================`;
+
+            document.getElementById('protocol-preview').textContent = summary;
+            return summary;
+        }
+
+        // Copy Protocol to Clipboard (using safe fallback execCommand)
+        function copyProtocol() {
+            const text = document.getElementById('protocol-preview').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Protocolo copiado para a área de transferência.');
+            } catch (err) {
+                showToast('Não foi possível copiar automaticamente.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Dispatch via Corporate WhatsApp (+244 926 336 363)
+        function handleB2BSubmit(e) {
+            e.preventDefault();
+            const summary = generatePreviewSummary();
+            const phone = '244926336363';
+            const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(summary)}`;
+            showToast('A redirecionar para o Canal Corporativo WhatsApp (+244 926 336 363)...');
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // Dispatch via Institutional Email
+        function sendViaEmail() {
+            const company = document.getElementById('b2b-company').value;
+            const summary = generatePreviewSummary();
+            const subject = encodeURIComponent(`ABIAZAR GROUP B2B Inquiry — ${company}`);
+            const body = encodeURIComponent(summary);
+            window.location.href = `mailto:corporate@abiazargroup.com?subject=${subject}&body=${body}`;
+            showToast('Cliente de e-mail institucional preparado.');
+        }
+
+        // Bilingual Translation Dictionary (PT / EN)
+        const translations = {
+            pt: {
+                nav_overview: 'Visão Geral',
+                nav_ecosystem: 'Ecossistema',
+                nav_presence: 'Presença Global',
+                nav_architecture: 'Arquitetura & Trust',
+                nav_cta: 'Portal B2B',
+                nav_cta_mobile: 'Solicitar Cotação / Portal B2B',
+                hero_badge: 'HOLDING MULTINACIONAL • GOVERNANÇA & ALTA PERFORMANCE',
+                hero_desc: 'Arquitetura corporativa integrada que conecta engenharia automóvel de precisão, restauração estética avançada e comércio internacional de asfalto e energia entre o Médio Oriente e África.',
+                hero_btn_explore: 'Explorar Empresas do Grupo',
+                hero_btn_b2b: 'Iniciar Requisição Corporativa',
+                eco_kicker: 'ECOSSISTEMA INTEGRADO',
+                eco_subtitle: 'Três verticais operacionais autónomas e sinergéticas, desenhadas sob rigorosos padrões internacionais de engenharia, acabamento técnico e logística energética.',
+                azer_desc: 'Centro de engenharia automóvel de alta complexidade dedicado à manutenção preventiva, diagnóstico eletrónico avançado e reconstrução mecânica de frotas corporativas e veículos executivos SUV/4x4 de luxo.',
+                srv_diag: 'Telemetria & Diagnóstico Computorizado',
+                srv_eng: 'Engenharia & Reparação de Motores',
+                srv_sus: 'Sistemas Hidráulicos & Suspensão',
+                srv_brk: 'Travagem de Alta Segurança ABS/EBD',
+                srv_mnt: 'Planos de Manutenção Preventiva para Frotas Corporativas',
+                azer_cta: 'Agendar Diagnóstico / Frota',
+                tg_desc: 'Unidade especializada em recuperação estrutural de colisões, alinhamento a laser de carroçaria e pintura automotiva em cabine pressurizada de alta pureza com verniz cerâmico de acabamento espelhado.',
+                tg_s1: 'Peritagem & Desmontagem Técnica',
+                tg_s2: 'Desempeno Estrutural & Soldadura de Precisão',
+                tg_s3: 'Nivelamento & Lixagem Micro-Fina',
+                tg_s4: 'Pintura em Estufa & Polimento Espelhado',
+                tg_cta: 'Solicitar Orçamento Chaparia & Pintura',
+                ba_hint: 'Arraste o seletor ↔',
+                awt_desc: 'Braço estratégico de comércio internacional e fornecimento em larga escala de asfalto, betume modificado e derivados energéticos, conectando a mesa de trading no Dubai (UAE) aos grandes corredores rodoviários de Angola, RDC e África Austral.',
+                awt_p1: 'Fornecimento contínuo de betume 60/70, 80/100 e emulsões asfálticas de alta durabilidade para estradas e aeroportos.',
+                awt_p2: 'Logística marítima e terrestre integrada (Bitumen Tankers & ISO Tanks) do Dubai para portos de Luanda, Lobito e Matadi.',
+                awt_cta: 'Solicitar Cotação de Asfalto / Betume',
+                hub_kicker: 'EXPANSÃO & CONECTIVIDADE',
+                hub_desc: 'Presença estratégica nos principais eixos financeiros e industriais do Médio Oriente e África Central/Austral.',
+                hub_dubai_role: 'Trading Internacional & Governança',
+                hub_dubai_text: 'Sede estratégica de comércio internacional da Ango World Tar & Asphalt Trading, LLC, estruturação financeira, procurement global e parcerias institucionais.',
+                hub_angola_role: 'Hub Operacional & Engenharia',
+                hub_angola_text: 'Centro nevrálgico de operações da Azer Car de Engenharia, Top Gear Chaparia & Pintura e distribuição nacional de asfalto para projetos de infraestrutura rodoviária.',
+                hub_rdc_role: 'Expansão Regional & Suprimento',
+                hub_rdc_text: 'Operações dedicadas ao fornecimento de soluções asfálticas, energia e suporte técnico especializado para corredores logísticos e mineradores na República Democrática do Congo.',
+                lead_kicker: 'VISÃO EXECUTIVA & RESILIÊNCIA',
+                lead_quote: '"Cada desafio superado fortaleceu os alicerces da nossa organização. Hoje, o ABIAZAR GROUP transforma experiência, resiliência e rigor técnico em valor contínuo para os nossos parceiros, clientes e comunidades em África e no Médio Oriente."',
+                arch_1_t: 'Governança & Compliance',
+                arch_1_d: 'Protocolos rigorosos de auditoria internacional, rastreabilidade de contratos de commodities e conformidade regulatória multi-jurisdicional.',
+                arch_2_t: 'Alta Disponibilidade Operacional',
+                arch_2_d: 'Infraestrutura logística resiliente garantindo continuidade no abastecimento de asfalto e SLA prioritário na gestão de frotas.',
+                arch_3_t: 'Zero-Trust B2B Gateway',
+                arch_3_d: 'Canal direto e criptografado de requisições comerciais sem exposição de dados sensíveis a intermediários não autorizados.',
+                arch_4_t: 'Sinergia Transcontinental',
+                arch_4_d: 'Integração fluida entre o centro financeiro do Dubai e os polos industriais de Luanda e Kinshasa/Lubumbashi.',
+                b2b_kicker: 'DESK EXECUTIVO & OPERACIONAL',
+                b2b_sub: 'Configure a sua solicitação técnica ou comercial. O sistema gera automaticamente um protocolo executivo pronto para despacho imediato via Canal Corporativo WhatsApp ou E-mail.',
+                form_company: '1. Empresa do Grupo',
+                form_hub: '2. Jurisdição / Hub',
+                form_service: '3. Escopo / Serviço',
+                form_name: 'Nome / Entidade Corporativa *',
+                form_contact: 'Telefone / E-mail Corporativo *',
+                form_notes: 'Especificações Técnicas (Viatura, Frota ou Volume em Toneladas)',
+                btn_copy: 'Copiar Resumo',
+                btn_whatsapp: 'Enviar via WhatsApp Corporativo',
+                btn_email: 'Despachar por E-mail',
+                foot_subs: 'Empresas do Grupo',
+                foot_hubs: 'Jurisdições Ativas',
+                foot_contact: 'Canal Institucional'
+            },
+            en: {
+                nav_overview: 'Overview',
+                nav_ecosystem: 'Ecosystem',
+                nav_presence: 'Global Presence',
+                nav_architecture: 'Architecture & Trust',
+                nav_cta: 'B2B Portal',
+                nav_cta_mobile: 'Request Quote / B2B Portal',
+                hero_badge: 'MULTINATIONAL HOLDING • GOVERNANCE & HIGH PERFORMANCE',
+                hero_desc: 'Integrated corporate architecture connecting precision automotive engineering, advanced aesthetic restoration, and international asphalt & energy trading across the Middle East and Africa.',
+                hero_btn_explore: 'Explore Group Companies',
+                hero_btn_b2b: 'Start Corporate Inquiry',
+                eco_kicker: 'INTEGRATED ECOSYSTEM',
+                eco_subtitle: 'Three autonomous and synergistic operational verticals designed under strict international standards of engineering, technical finishing, and energy logistics.',
+                azer_desc: 'High-complexity automotive engineering center dedicated to preventive maintenance, advanced electronic diagnostics, and mechanical rebuilding of corporate fleets and luxury executive SUVs.',
+                srv_diag: 'Telemetry & Computerized Diagnostics',
+                srv_eng: 'Precision Engine Engineering & Repair',
+                srv_sus: 'Hydraulic & Suspension Systems',
+                srv_brk: 'High-Safety ABS/EBD Braking Systems',
+                srv_mnt: 'Preventive Maintenance Plans for Corporate Fleets',
+                azer_cta: 'Schedule Diagnostics / Fleet',
+                tg_desc: 'Specialized unit for structural collision recovery, laser body alignment, and automotive painting in a high-purity pressurized booth with mirror-finish ceramic clearcoat.',
+                tg_s1: 'Technical Assessment & Disassembly',
+                tg_s2: 'Structural Frame Straightening & Precision Welding',
+                tg_s3: 'Micro-Fine Surface Leveling & Sanding',
+                tg_s4: 'Pressurized Booth Painting & Mirror Polishing',
+                tg_cta: 'Request Body & Paint Quote',
+                ba_hint: 'Drag slider ↔',
+                awt_desc: 'Strategic international trading and large-scale supply arm for asphalt, modified bitumen, and energy derivatives, linking our Dubai (UAE) trading desk to major road corridors in Angola, DRC, and Southern Africa.',
+                awt_p1: 'Continuous supply of 60/70, 80/100 bitumen and high-durability asphalt emulsions for highways and airports.',
+                awt_p2: 'Integrated maritime and overland logistics (Bitumen Tankers & ISO Tanks) from Dubai to Luanda, Lobito, and Matadi ports.',
+                awt_cta: 'Request Asphalt / Bitumen Quote',
+                hub_kicker: 'EXPANSION & CONNECTIVITY',
+                hub_desc: 'Strategic presence across major financial and industrial hubs in the Middle East and Central/Southern Africa.',
+                hub_dubai_role: 'International Trading & Governance',
+                hub_dubai_text: 'Strategic international trading headquarters for Ango World Tar & Asphalt Trading, LLC, financial structuring, global procurement, and institutional partnerships.',
+                hub_angola_role: 'Operational & Engineering Hub',
+                hub_angola_text: 'Core operational center for Azer Car de Engenharia, Top Gear Chaparia & Pintura, and nationwide asphalt distribution for road infrastructure projects.',
+                hub_rdc_role: 'Regional Expansion & Supply',
+                hub_rdc_text: 'Dedicated operations supplying asphalt solutions, energy, and specialized technical support for logistics and mining corridors in the Democratic Republic of Congo.',
+                lead_kicker: 'EXECUTIVE VISION & RESILIENCE',
+                lead_quote: '"Every challenge overcome has strengthened the foundations of our organization. Today, ABIAZAR GROUP transforms experience, resilience, and technical rigor into lasting value for our partners, clients, and communities across Africa and the Middle East."',
+                arch_1_t: 'Governance & Compliance',
+                arch_1_d: 'Strict international auditing protocols, commodity contract traceability, and multi-jurisdictional regulatory compliance.',
+                arch_2_t: 'High Operational Availability',
+                arch_2_d: 'Resilient logistics infrastructure ensuring continuous asphalt supply and priority SLA in corporate fleet management.',
+                arch_3_t: 'Zero-Trust B2B Gateway',
+                arch_3_d: 'Direct encrypted commercial inquiry channel without exposing sensitive data to unauthorized intermediaries.',
+                arch_4_t: 'Transcontinental Synergy',
+                arch_4_d: 'Seamless integration between the Dubai financial hub and industrial operations in Luanda and Kinshasa/Lubumbashi.',
+                b2b_kicker: 'EXECUTIVE & OPERATIONAL DESK',
+                b2b_sub: 'Configure your technical or commercial request. The system automatically generates an executive protocol ready for immediate dispatch via Corporate WhatsApp or Email.',
+                form_company: '1. Group Company',
+                form_hub: '2. Jurisdiction / Hub',
+                form_service: '3. Scope / Service',
+                form_name: 'Name / Corporate Entity *',
+                form_contact: 'Phone / Corporate Email *',
+                form_notes: 'Technical Specifications (Vehicle, Fleet, or Tonnage Volume)',
+                btn_copy: 'Copy Summary',
+                btn_whatsapp: 'Send via Corporate WhatsApp',
+                btn_email: 'Dispatch via Email',
+                foot_subs: 'Group Companies',
+                foot_hubs: 'Active Jurisdictions',
+                foot_contact: 'Institutional Channel'
+            }
+        };
+
+        function setLanguage(lang) {
+            document.documentElement.lang = lang;
+            const dict = translations[lang];
+            if (!dict) return;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            // Update toggle buttons styling
+            const btnPt = document.getElementById('btn-lang-pt');
+            const btnEn = document.getElementById('btn-lang-en');
+            if (lang === 'pt') {
+                btnPt.className = 'px-2.5 py-1 rounded-full bg-gold-500 text-obsidian-950 transition-all';
+                btnEn.className = 'px-2.5 py-1 rounded-full text-titanium-400 hover:text-white transition-all';
+            } else {
+                btnEn.className = 'px-2.5 py-1 rounded-full bg-gold-500 text-obsidian-950 transition-all';
+                btnPt.className = 'px-2.5 py-1 rounded-full text-titanium-400 hover:text-white transition-all';
+            }
+
+            showToast(lang === 'pt' ? 'Idioma alterado para Português' : 'Language switched to English');
+        }
+
+        // Initialize B2B Service Dropdown & Live Protocol Preview on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            updateServiceOptions();
+        });
+    </script>
+</body>
+</html>
